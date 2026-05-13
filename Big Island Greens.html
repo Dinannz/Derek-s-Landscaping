@@ -1,0 +1,1304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Big Island Greens Landscaping — Hilo, Hawai‘i</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Outfit:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --green-900: #14281b;
+    --green-800: #1c3a26;
+    --green-700: #234a30;
+    --green-600: #2f5e3d;
+    --green-300: #94b29d;
+    --cream: #f4eee2;
+    --cream-dark: #e9e1d0;
+    --sand: #d9caa9;
+    --terracotta: #b85c3c;
+    --terracotta-dark: #8e4226;
+    --ink: #1a1a17;
+    --ink-soft: #4a4a44;
+    --line: rgba(20, 40, 27, 0.14);
+
+    --serif: "Instrument Serif", "Cormorant Garamond", Georgia, serif;
+    --sans: "Outfit", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    --mono: "JetBrains Mono", ui-monospace, "SF Mono", monospace;
+
+    --container: 1240px;
+    --pad: clamp(20px, 4vw, 56px);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; }
+  body {
+    font-family: var(--sans);
+    background: var(--cream);
+    color: var(--ink);
+    line-height: 1.5;
+    font-weight: 400;
+    overflow-x: hidden;
+  }
+
+  img, svg { display: block; max-width: 100%; }
+  a { color: inherit; text-decoration: none; }
+  button { font-family: inherit; cursor: pointer; border: none; background: none; }
+
+  .container {
+    max-width: var(--container);
+    margin: 0 auto;
+    padding-left: var(--pad);
+    padding-right: var(--pad);
+  }
+
+  /* ---------- Typography ---------- */
+  .display {
+    font-family: var(--serif);
+    font-weight: 400;
+    line-height: 0.95;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+  .eyebrow {
+    font-family: var(--mono);
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--green-700);
+    font-weight: 500;
+  }
+  .italic { font-style: italic; color: var(--terracotta); }
+
+  /* ---------- Navigation ---------- */
+  .nav {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgba(244, 238, 226, 0.85);
+    backdrop-filter: saturate(140%) blur(10px);
+    -webkit-backdrop-filter: saturate(140%) blur(10px);
+    border-bottom: 1px solid var(--line);
+  }
+  .nav-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 72px;
+    gap: 32px;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-weight: 600;
+    font-size: 15px;
+    letter-spacing: -0.01em;
+  }
+  .brand-mark {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: var(--green-800);
+    color: var(--cream);
+    display: grid;
+    place-items: center;
+    font-family: var(--serif);
+    font-size: 20px;
+    font-style: italic;
+    letter-spacing: -0.04em;
+  }
+  .brand-name { display: flex; flex-direction: column; line-height: 1.1; }
+  .brand-name strong { font-weight: 600; }
+  .brand-name span { font-family: var(--mono); font-size: 10px; color: var(--ink-soft); letter-spacing: 0.1em; text-transform: uppercase; margin-top: 2px; }
+
+  .nav-links {
+    display: flex;
+    gap: 32px;
+    font-size: 14px;
+    color: var(--ink-soft);
+    font-weight: 400;
+  }
+  .nav-links a { transition: color 0.2s; }
+  .nav-links a:hover { color: var(--green-700); }
+
+  .nav-cta {
+    background: var(--green-800);
+    color: var(--cream);
+    padding: 10px 18px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.01em;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: background 0.2s, transform 0.2s;
+  }
+  .nav-cta:hover { background: var(--green-900); transform: translateY(-1px); }
+
+  @media (max-width: 760px) {
+    .nav-links { display: none; }
+  }
+
+  /* ---------- Hero ---------- */
+  .hero {
+    position: relative;
+    padding-top: clamp(48px, 7vw, 88px);
+    padding-bottom: clamp(60px, 7vw, 100px);
+    overflow: hidden;
+  }
+
+  /* Top strip above headline: location pill (left) and lede (right) */
+  .hero-topbar {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
+    gap: clamp(20px, 4vw, 60px);
+    padding-bottom: 36px;
+    margin-bottom: clamp(36px, 4vw, 56px);
+    border-bottom: 1px solid var(--line);
+  }
+  .hero-loc {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .hero-loc .dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--terracotta);
+    animation: pulse 2.4s ease-in-out infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(1.4); }
+  }
+  .hero-topbar p.lede {
+    font-size: clamp(15px, 1.2vw, 17px);
+    color: var(--ink-soft);
+    max-width: 480px;
+    line-height: 1.55;
+    justify-self: end;
+    text-align: left;
+  }
+
+  /* Full-width typographic headline */
+  .hero h1 {
+    font-size: clamp(64px, 14vw, 220px);
+    line-height: 0.88;
+    text-align: left;
+    margin: 0 0 clamp(40px, 5vw, 64px);
+    letter-spacing: -0.035em;
+  }
+  .hero h1 .l1 { display: block; }
+  .hero h1 .l2 { display: block; padding-left: clamp(40px, 8vw, 140px); }
+  .hero h1 .l3 { display: block; text-align: right; }
+  .hero h1 em.italic { color: var(--terracotta); font-style: italic; }
+
+  /* CTA strip directly under headline */
+  .hero-cta-strip {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    padding-bottom: clamp(36px, 5vw, 60px);
+  }
+  .hero-cta-strip .left { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; }
+  .hero-cta-strip .scroll-hint {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .hero-cta-strip .scroll-hint .bar {
+    width: 36px;
+    height: 1px;
+    background: var(--ink-soft);
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-cta-strip .scroll-hint .bar::after {
+    content: '';
+    position: absolute; inset: 0;
+    background: var(--terracotta);
+    transform: translateX(-100%);
+    animation: scroll-bar 2.4s ease-in-out infinite;
+  }
+  @keyframes scroll-bar {
+    0% { transform: translateX(-100%); }
+    50% { transform: translateX(0); }
+    100% { transform: translateX(100%); }
+  }
+
+  .cta-row { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; }
+
+  .btn-primary {
+    background: var(--green-800);
+    color: var(--cream);
+    padding: 18px 28px;
+    border-radius: 999px;
+    font-size: 15px;
+    font-weight: 500;
+    letter-spacing: 0.005em;
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    transition: background 0.2s, transform 0.2s, box-shadow 0.2s;
+    box-shadow: 0 1px 0 rgba(20, 40, 27, 0.1), 0 12px 30px -10px rgba(20, 40, 27, 0.35);
+  }
+  .btn-primary:hover {
+    background: var(--green-900);
+    transform: translateY(-2px);
+    box-shadow: 0 1px 0 rgba(20, 40, 27, 0.1), 0 18px 36px -10px rgba(20, 40, 27, 0.45);
+  }
+  .btn-primary .arrow {
+    width: 22px; height: 22px; border-radius: 50%; background: var(--cream); color: var(--green-800);
+    display: grid; place-items: center; transition: transform 0.2s;
+  }
+  .btn-primary:hover .arrow { transform: rotate(-45deg); }
+  .btn-ghost {
+    padding: 18px 4px;
+    color: var(--ink);
+    font-size: 15px;
+    font-weight: 500;
+    border-bottom: 1px solid var(--ink);
+    border-radius: 0;
+    transition: color 0.2s, border-color 0.2s;
+  }
+  .btn-ghost:hover { color: var(--terracotta); border-bottom-color: var(--terracotta); }
+
+  /* Hero image strip — three tiles of varying height */
+  .hero-strip {
+    display: grid;
+    grid-template-columns: 1.3fr 1fr 1.1fr;
+    gap: 14px;
+    margin-bottom: clamp(56px, 7vw, 96px);
+  }
+  .hero-tile {
+    position: relative;
+    border-radius: 12px;
+    overflow: hidden;
+    background: var(--green-800);
+  }
+  .hero-tile.t1 { aspect-ratio: 4/5; }
+  .hero-tile.t2 { aspect-ratio: 4/5; margin-top: 48px; }
+  .hero-tile.t3 { aspect-ratio: 4/5; margin-top: 24px; }
+  @media (max-width: 760px) {
+    .hero-strip { grid-template-columns: 1fr 1fr; }
+    .hero-tile.t3 { display: none; }
+    .hero-tile.t2 { margin-top: 24px; }
+  }
+  .img-placeholder {
+    position: absolute; inset: 0;
+    background:
+      linear-gradient(135deg, rgba(0,0,0,0) 0%, rgba(0,0,0,0.25) 100%),
+      repeating-linear-gradient(45deg, rgba(255,255,255,0.04) 0 2px, rgba(255,255,255,0) 2px 14px),
+      linear-gradient(160deg, var(--green-700), var(--green-900));
+    color: rgba(244, 238, 226, 0.85);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 24px;
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .img-placeholder::before {
+    content: '';
+    position: absolute;
+    top: 24px; left: 24px;
+    width: 28px; height: 28px;
+    border: 1px solid rgba(244, 238, 226, 0.6);
+    border-radius: 50%;
+  }
+  .img-placeholder::after {
+    content: '';
+    position: absolute;
+    top: 32px; left: 32px;
+    width: 12px; height: 12px;
+    background: rgba(244, 238, 226, 0.6);
+    border-radius: 50%;
+  }
+  .img-placeholder .ph-label {
+    display: flex; justify-content: space-between; align-items: flex-end;
+  }
+  .img-placeholder .ph-num { font-size: 28px; font-family: var(--serif); font-style: italic; text-transform: none; letter-spacing: -0.02em; color: var(--cream); }
+
+  /* Hero meta strip */
+  .hero-meta {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0;
+    margin-top: clamp(60px, 8vw, 100px);
+    padding-top: 36px;
+    border-top: 1px solid var(--line);
+  }
+  .hero-meta .cell {
+    padding-right: 24px;
+    border-right: 1px solid var(--line);
+  }
+  .hero-meta .cell:last-child { border-right: none; }
+  .hero-meta .num {
+    font-family: var(--serif);
+    font-size: clamp(36px, 4vw, 52px);
+    line-height: 1;
+    margin-bottom: 8px;
+    letter-spacing: -0.02em;
+  }
+  .hero-meta .num em { color: var(--terracotta); font-style: italic; }
+  .hero-meta .lbl { font-family: var(--mono); font-size: 11px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--ink-soft); }
+
+  @media (max-width: 880px) {
+    .hero-topbar { grid-template-columns: 1fr; }
+    .hero-topbar p.lede { justify-self: start; }
+    .hero h1 .l2 { padding-left: 0; }
+    .hero h1 .l3 { text-align: left; }
+    .hero-meta { grid-template-columns: repeat(2, 1fr); gap: 24px 0; }
+    .hero-meta .cell:nth-child(2) { border-right: none; }
+  }
+
+  /* ---------- Section header pattern ---------- */
+  .section { padding: clamp(70px, 9vw, 130px) 0; }
+  .section-head {
+    display: grid;
+    grid-template-columns: 1fr 1.5fr;
+    gap: clamp(20px, 4vw, 60px);
+    margin-bottom: clamp(40px, 5vw, 72px);
+    align-items: end;
+  }
+  .section-head h2 {
+    font-size: clamp(40px, 5.5vw, 76px);
+  }
+  .section-head .lede {
+    color: var(--ink-soft);
+    font-size: 17px;
+    max-width: 520px;
+    line-height: 1.55;
+  }
+  @media (max-width: 760px) {
+    .section-head { grid-template-columns: 1fr; }
+  }
+
+  /* ---------- Services ---------- */
+  .services {
+    background: var(--cream);
+    border-top: 1px solid var(--line);
+  }
+  .services-list {
+    display: grid;
+    border-top: 1px solid var(--line);
+  }
+  .service {
+    display: grid;
+    grid-template-columns: 80px 1fr 1.2fr 60px;
+    gap: 28px;
+    align-items: center;
+    padding: 32px 0;
+    border-bottom: 1px solid var(--line);
+    transition: padding 0.35s ease, background 0.35s ease;
+    position: relative;
+    cursor: pointer;
+  }
+  .service:hover {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+  .service::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--green-800);
+    transform: scaleY(0);
+    transform-origin: bottom;
+    transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    z-index: 0;
+    border-radius: 4px;
+  }
+  .service:hover::before { transform: scaleY(1); }
+  .service:hover .s-num,
+  .service:hover .s-title,
+  .service:hover .s-desc,
+  .service:hover .s-arrow { color: var(--cream); }
+  .service:hover .s-arrow { transform: rotate(-45deg); border-color: var(--cream); }
+  .service > * { position: relative; z-index: 1; transition: color 0.3s; }
+
+  .s-num {
+    font-family: var(--mono);
+    font-size: 13px;
+    color: var(--ink-soft);
+    letter-spacing: 0.08em;
+  }
+  .s-title {
+    font-family: var(--serif);
+    font-size: clamp(28px, 3vw, 40px);
+    line-height: 1.05;
+    letter-spacing: -0.015em;
+  }
+  .s-desc {
+    font-size: 15px;
+    color: var(--ink-soft);
+    line-height: 1.5;
+    max-width: 440px;
+  }
+  .s-arrow {
+    width: 44px; height: 44px; border-radius: 50%;
+    border: 1px solid var(--ink);
+    color: var(--ink);
+    display: grid; place-items: center;
+    transition: transform 0.3s, border-color 0.3s, color 0.3s;
+    justify-self: end;
+  }
+
+  @media (max-width: 760px) {
+    .service { grid-template-columns: 40px 1fr 40px; }
+    .service .s-desc { display: none; }
+  }
+
+  /* ---------- About ---------- */
+  .about {
+    background: var(--green-900);
+    color: var(--cream);
+    border-radius: 24px 24px 0 0;
+  }
+  .about .eyebrow { color: var(--green-300); }
+  .about .section-head h2 { color: var(--cream); }
+  .about .section-head .lede { color: rgba(244, 238, 226, 0.7); }
+
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: clamp(32px, 5vw, 72px);
+    align-items: start;
+  }
+  .about-img {
+    aspect-ratio: 5/6;
+    border-radius: 12px;
+    overflow: hidden;
+    background: var(--green-700);
+    position: sticky;
+    top: 100px;
+  }
+  .about-img .img-placeholder {
+    background:
+      linear-gradient(135deg, rgba(0,0,0,0) 0%, rgba(0,0,0,0.3) 100%),
+      repeating-linear-gradient(45deg, rgba(255,255,255,0.05) 0 2px, rgba(255,255,255,0) 2px 14px),
+      linear-gradient(160deg, var(--green-600), var(--green-800));
+  }
+
+  .about-copy p {
+    font-size: 19px;
+    line-height: 1.6;
+    margin-bottom: 24px;
+    color: rgba(244, 238, 226, 0.88);
+    max-width: 560px;
+  }
+  .about-copy p.first {
+    font-family: var(--serif);
+    font-size: clamp(28px, 3vw, 38px);
+    line-height: 1.2;
+    color: var(--cream);
+    margin-bottom: 36px;
+  }
+  .about-copy p.first em { color: var(--sand); font-style: italic; }
+
+  .values {
+    margin-top: 48px;
+    padding-top: 36px;
+    border-top: 1px solid rgba(244, 238, 226, 0.15);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 32px;
+  }
+  .value h4 {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--green-300);
+    margin-bottom: 10px;
+    font-weight: 500;
+  }
+  .value p { font-size: 15px; margin: 0; color: rgba(244, 238, 226, 0.85); line-height: 1.55; }
+
+  @media (max-width: 880px) {
+    .about-grid { grid-template-columns: 1fr; }
+    .about-img { position: relative; top: 0; }
+  }
+
+  /* ---------- Reviews ---------- */
+  .reviews { background: var(--cream-dark); }
+  .reviews-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+  .review {
+    background: var(--cream);
+    border-radius: 14px;
+    padding: 36px 32px 32px;
+    display: flex;
+    flex-direction: column;
+    border: 1px solid var(--line);
+    transition: transform 0.3s, box-shadow 0.3s;
+  }
+  .review:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 30px 60px -30px rgba(20, 40, 27, 0.2);
+  }
+  .stars { display: flex; gap: 3px; margin-bottom: 24px; color: var(--terracotta); }
+  .stars svg { width: 16px; height: 16px; }
+  .review-quote {
+    font-family: var(--serif);
+    font-size: 23px;
+    line-height: 1.3;
+    margin-bottom: 28px;
+    letter-spacing: -0.01em;
+    flex-grow: 1;
+    text-wrap: pretty;
+  }
+  .review-quote::before { content: '“'; color: var(--terracotta); font-size: 32px; line-height: 0; vertical-align: -0.2em; margin-right: 2px; }
+  .review-quote::after { content: '”'; color: var(--terracotta); font-size: 32px; line-height: 0; vertical-align: -0.2em; }
+
+  .reviewer {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding-top: 20px;
+    border-top: 1px solid var(--line);
+  }
+  .avatar {
+    width: 44px; height: 44px; border-radius: 50%;
+    background: var(--green-800); color: var(--cream);
+    display: grid; place-items: center;
+    font-family: var(--serif); font-size: 18px; font-style: italic;
+  }
+  .avatar.alt-1 { background: var(--terracotta); }
+  .avatar.alt-2 { background: var(--sand); color: var(--green-900); }
+  .reviewer .who { line-height: 1.2; }
+  .reviewer .who strong { font-weight: 500; font-size: 14px; display: block; }
+  .reviewer .who span { font-family: var(--mono); font-size: 11px; color: var(--ink-soft); text-transform: uppercase; letter-spacing: 0.06em; }
+
+  @media (max-width: 900px) {
+    .reviews-grid { grid-template-columns: 1fr; }
+  }
+
+  /* ---------- Contact ---------- */
+  .contact { background: var(--cream); border-top: 1px solid var(--line); }
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 0.85fr 1.15fr;
+    gap: clamp(40px, 6vw, 80px);
+    align-items: start;
+  }
+  .contact-info h3 {
+    font-family: var(--serif);
+    font-size: clamp(40px, 5vw, 64px);
+    line-height: 1;
+    margin-bottom: 28px;
+    letter-spacing: -0.02em;
+  }
+  .contact-info .lede {
+    font-size: 17px;
+    color: var(--ink-soft);
+    margin-bottom: 44px;
+    max-width: 380px;
+    line-height: 1.55;
+  }
+
+  .contact-items { display: flex; flex-direction: column; gap: 20px; }
+  .contact-item {
+    display: grid;
+    grid-template-columns: 40px 1fr;
+    gap: 16px;
+    padding: 16px 0;
+    border-top: 1px solid var(--line);
+  }
+  .contact-item:last-child { border-bottom: 1px solid var(--line); }
+  .ci-ico {
+    width: 32px; height: 32px;
+    border-radius: 50%;
+    background: var(--green-800);
+    color: var(--cream);
+    display: grid; place-items: center;
+  }
+  .ci-ico svg { width: 14px; height: 14px; }
+  .ci-lbl { font-family: var(--mono); font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-soft); margin-bottom: 4px; }
+  .ci-val { font-size: 18px; font-weight: 500; }
+  .ci-val a:hover { color: var(--terracotta); }
+
+  /* Form */
+  .form {
+    background: var(--green-900);
+    color: var(--cream);
+    padding: clamp(28px, 4vw, 48px);
+    border-radius: 18px;
+    position: relative;
+    overflow: hidden;
+  }
+  .form::before {
+    content: '';
+    position: absolute;
+    bottom: -120px; right: -120px;
+    width: 360px; height: 360px;
+    background: radial-gradient(circle, rgba(184, 92, 60, 0.25), transparent 70%);
+    pointer-events: none;
+  }
+  .form-head {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 28px;
+    position: relative;
+  }
+  .form-head .pulse {
+    width: 8px; height: 8px; border-radius: 50%; background: var(--terracotta);
+    animation: pulse 2.4s ease-in-out infinite;
+  }
+  .form-head span { font-family: var(--mono); font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--green-300); }
+  .form h4 {
+    font-family: var(--serif);
+    font-size: clamp(28px, 3vw, 38px);
+    line-height: 1.1;
+    margin-bottom: 28px;
+    font-weight: 400;
+    letter-spacing: -0.01em;
+    position: relative;
+  }
+  .form h4 em { color: var(--sand); font-style: italic; }
+
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 14px; position: relative; }
+  .field { display: flex; flex-direction: column; gap: 6px; }
+  .field label { font-family: var(--mono); font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--green-300); }
+  .field input, .field select, .field textarea {
+    background: rgba(244, 238, 226, 0.06);
+    border: 1px solid rgba(244, 238, 226, 0.18);
+    color: var(--cream);
+    padding: 14px 16px;
+    border-radius: 8px;
+    font-family: var(--sans);
+    font-size: 15px;
+    transition: border-color 0.2s, background 0.2s;
+    outline: none;
+  }
+  .field textarea { resize: vertical; min-height: 110px; font-family: var(--sans); }
+  .field input::placeholder, .field textarea::placeholder { color: rgba(244, 238, 226, 0.4); }
+  .field input:focus, .field select:focus, .field textarea:focus {
+    border-color: var(--sand);
+    background: rgba(244, 238, 226, 0.1);
+  }
+  .field.error input, .field.error select, .field.error textarea { border-color: var(--terracotta); }
+  .field .err-msg { font-family: var(--mono); font-size: 10px; color: var(--terracotta); letter-spacing: 0.06em; min-height: 12px; }
+  .field select {
+    appearance: none;
+    -webkit-appearance: none;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8' fill='none'><path d='M1 1.5L6 6.5L11 1.5' stroke='%23f4eee2' stroke-width='1.5' stroke-linecap='round'/></svg>");
+    background-repeat: no-repeat;
+    background-position: right 16px center;
+    padding-right: 38px;
+  }
+  .field select option { background: var(--green-900); color: var(--cream); }
+
+  .form-submit {
+    margin-top: 18px;
+    background: var(--terracotta);
+    color: var(--cream);
+    padding: 18px 28px;
+    border-radius: 999px;
+    font-size: 15px;
+    font-weight: 500;
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    transition: background 0.2s, transform 0.2s;
+    position: relative;
+  }
+  .form-submit:hover { background: var(--terracotta-dark); transform: translateY(-2px); }
+  .form-submit .arrow {
+    width: 22px; height: 22px; border-radius: 50%; background: var(--cream); color: var(--terracotta);
+    display: grid; place-items: center;
+  }
+
+  .form-success {
+    display: none;
+    padding: 32px 0 8px;
+    position: relative;
+  }
+  .form-success.show { display: block; animation: fadeUp 0.5s ease; }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+  .form-success h5 { font-family: var(--serif); font-size: 28px; margin-bottom: 8px; color: var(--cream); font-weight: 400; }
+  .form-success p { color: rgba(244, 238, 226, 0.7); font-size: 14px; }
+  .form-success .check {
+    width: 44px; height: 44px; border-radius: 50%;
+    background: var(--sand); color: var(--green-900);
+    display: grid; place-items: center; margin-bottom: 16px;
+  }
+
+  @media (max-width: 880px) {
+    .contact-grid { grid-template-columns: 1fr; }
+    .form-row { grid-template-columns: 1fr; }
+  }
+
+  /* ---------- Footer ---------- */
+  .footer {
+    background: var(--green-900);
+    color: rgba(244, 238, 226, 0.6);
+    padding: 60px 0 32px;
+    position: relative;
+  }
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 40px;
+    margin-bottom: 60px;
+  }
+  .footer .brand-mark { background: var(--cream); color: var(--green-900); }
+  .footer .brand-name strong { color: var(--cream); }
+  .footer .brand-name span { color: rgba(244, 238, 226, 0.5); }
+  .footer-tagline {
+    font-family: var(--serif);
+    font-size: 20px;
+    line-height: 1.3;
+    margin-top: 20px;
+    color: rgba(244, 238, 226, 0.85);
+    max-width: 320px;
+  }
+  .footer-tagline em { color: var(--sand); font-style: italic; }
+  .footer-col h6 {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--green-300);
+    margin-bottom: 18px;
+    font-weight: 500;
+  }
+  .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+  .footer-col ul a { font-size: 14px; transition: color 0.2s; }
+  .footer-col ul a:hover { color: var(--cream); }
+  .footer-bottom {
+    padding-top: 28px;
+    border-top: 1px solid rgba(244, 238, 226, 0.12);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: rgba(244, 238, 226, 0.5);
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+  .footer-bottom .licensed { display: flex; gap: 24px; }
+
+  @media (max-width: 760px) {
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+  }
+
+  /* Subtle entrance animations */
+  .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.8s ease, transform 0.8s ease; }
+  .reveal.in { opacity: 1; transform: translateY(0); }
+</style>
+</head>
+<body>
+
+<!-- ========= NAV ========= -->
+<header class="nav">
+  <div class="container nav-inner">
+    <a href="#top" class="brand">
+      <div class="brand-mark">B</div>
+      <div class="brand-name">
+        <strong>Big Island Greens</strong>
+        <span>Hilo · Est. 2008</span>
+      </div>
+    </a>
+    <nav class="nav-links">
+      <a href="#services">Services</a>
+      <a href="#about">About</a>
+      <a href="#reviews">Reviews</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a href="#contact" class="nav-cta">
+      Free Quote
+      <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6h8m0 0L7 3m3 3L7 9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </a>
+  </div>
+</header>
+
+<!-- ========= HERO ========= -->
+<section class="hero" id="top">
+  <div class="container">
+    <div class="hero-topbar">
+      <div class="hero-loc">
+        <span class="dot"></span>
+        <span class="eyebrow">Hilo · Hawai‘i Island · Est. 2008</span>
+      </div>
+      <p class="lede">From windward backyards in Hilo to coastal estates in Puna, we transform outdoor spaces into places worth coming home to — rooted in local ecology, finished to last.</p>
+    </div>
+
+    <h1 class="display">
+      <span class="l1">We tend</span>
+      <span class="l2">the <em class="italic">land</em> with</span>
+      <span class="l3">aloha &amp; care.</span>
+    </h1>
+
+    <div class="hero-cta-strip">
+      <div class="left">
+        <a href="#contact" class="btn-primary">
+          Get a Free Quote
+          <span class="arrow"><svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M2 5h6m0 0L5.5 2.5M8 5L5.5 7.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        </a>
+        <a href="#services" class="btn-ghost">See what we do</a>
+      </div>
+      <div class="scroll-hint">
+        <span>Scroll</span>
+        <span class="bar"></span>
+      </div>
+    </div>
+
+    <div class="hero-strip">
+      <div class="hero-tile t1">
+        <div class="img-placeholder">
+          <div class="ph-label">
+            <div>
+              <div style="opacity:0.7; margin-bottom:6px;">// IMAGE</div>
+              Hilo backyard · monstera<br/>&amp; ti, after restoration
+            </div>
+            <div class="ph-num">01</div>
+          </div>
+        </div>
+      </div>
+      <div class="hero-tile t2">
+        <div class="img-placeholder">
+          <div class="ph-label">
+            <div>
+              <div style="opacity:0.7; margin-bottom:6px;">// IMAGE</div>
+              Keaukaha lawn detail<br/>&amp; basalt edging
+            </div>
+            <div class="ph-num">02</div>
+          </div>
+        </div>
+      </div>
+      <div class="hero-tile t3">
+        <div class="img-placeholder">
+          <div class="ph-label">
+            <div>
+              <div style="opacity:0.7; margin-bottom:6px;">// IMAGE</div>
+              Drip irrigation install<br/>· Volcano Village
+            </div>
+            <div class="ph-num">03</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-meta">
+      <div class="cell">
+        <div class="num"><em>17</em>+</div>
+        <div class="lbl">Years on island</div>
+      </div>
+      <div class="cell">
+        <div class="num">340</div>
+        <div class="lbl">Properties tended</div>
+      </div>
+      <div class="cell">
+        <div class="num">100<em>%</em></div>
+        <div class="lbl">Locally owned</div>
+      </div>
+      <div class="cell">
+        <div class="num">4.9<em>★</em></div>
+        <div class="lbl">Avg. homeowner rating</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========= SERVICES ========= -->
+<section class="services section" id="services">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <div class="eyebrow" style="margin-bottom:16px;">Our services</div>
+        <h2 class="display">What we <em class="italic">do</em>.</h2>
+      </div>
+      <p class="lede">Full-service grounds care for residential and managed properties across East Hawai‘i. Recurring maintenance, one-time projects, or seasonal cleanups — built around what your land needs, not a generic package.</p>
+    </div>
+
+    <div class="services-list">
+      <div class="service">
+        <div class="s-num">01 / 05</div>
+        <div class="s-title">Lawn Maintenance</div>
+        <div class="s-desc">Weekly &amp; bi-weekly mowing, edging, and trimming. Includes blade sharpening and clipping removal so your turf stays healthy in our wet climate.</div>
+        <div class="s-arrow"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3 7h8m0 0L7.5 3.5M11 7L7.5 10.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      </div>
+      <div class="service">
+        <div class="s-num">02 / 05</div>
+        <div class="s-title">Garden Design</div>
+        <div class="s-desc">Tropical, native &amp; edible landscape plans drawn for your light, soil, and lifestyle. From small lānai beds to full property masterplans.</div>
+        <div class="s-arrow"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3 7h8m0 0L7.5 3.5M11 7L7.5 10.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      </div>
+      <div class="service">
+        <div class="s-num">03 / 05</div>
+        <div class="s-title">Tree Trimming</div>
+        <div class="s-desc">Pruning, crown thinning, and safe removal — palms, ‘ōhi‘a, mango, and avocado included. Storm prep before hurricane season is our specialty.</div>
+        <div class="s-arrow"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3 7h8m0 0L7.5 3.5M11 7L7.5 10.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      </div>
+      <div class="service">
+        <div class="s-num">04 / 05</div>
+        <div class="s-title">Irrigation Installation</div>
+        <div class="s-desc">Drip systems, smart controllers, and catchment-compatible setups. Designed for Hilo rainfall so you water only when the land actually needs it.</div>
+        <div class="s-arrow"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3 7h8m0 0L7.5 3.5M11 7L7.5 10.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      </div>
+      <div class="service">
+        <div class="s-num">05 / 05</div>
+        <div class="s-title">Yard Cleanup</div>
+        <div class="s-desc">Brush clearing, green-waste removal, leaf &amp; debris haul-off. Great for rental turnovers, move-outs, or just reclaiming your yard from the jungle.</div>
+        <div class="s-arrow"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3 7h8m0 0L7.5 3.5M11 7L7.5 10.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========= ABOUT ========= -->
+<section class="about section" id="about">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <div class="eyebrow" style="margin-bottom:16px;">About us</div>
+        <h2 class="display">Born on this <em class="italic">island</em>.</h2>
+      </div>
+      <p class="lede">A second-generation Hilo family business with our hands in the same red dirt we grew up on. We know how things grow here — because we grew here too.</p>
+    </div>
+
+    <div class="about-grid">
+      <div class="about-img">
+        <div class="img-placeholder">
+          <div class="ph-label">
+            <div>
+              <div style="opacity:0.7; margin-bottom:6px;">// IMAGE</div>
+              The Kahale family on<br/>the Keaukaha property, 2024
+            </div>
+            <div class="ph-num">02</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="about-copy">
+        <p class="first">We started in 2008 with one truck, a borrowed mower, and a deep belief that the way you treat the <em>‘āina</em> shows up in the way it treats you back.</p>
+        <p>Big Island Greens is run by the Kahale family — three generations of folks who grew up between papaya groves in Hāmākua and the lava fields of Puna. We're not a national franchise; we're your neighbors at the Hilo Farmers Market on Saturday morning.</p>
+        <p>Every property is walked by a Kahale before a quote ever goes out. We turn down work we can't do well, and we never sub out our crews. That's how we've kept the same clients for fifteen years — and how we plan to keep yours.</p>
+
+        <div class="values">
+          <div class="value">
+            <h4>Family Owned</h4>
+            <p>Two brothers, one sister, no investors. Decisions made at our kitchen table on Kīlauea Avenue.</p>
+          </div>
+          <div class="value">
+            <h4>Rooted Local</h4>
+            <p>Native-first planting. Catchment-friendly irrigation. We work with the island, not against it.</p>
+          </div>
+          <div class="value">
+            <h4>Licensed &amp; Insured</h4>
+            <p>State of Hawai‘i contractor license C-27a. $2M liability. Bonded crews on every job.</p>
+          </div>
+          <div class="value">
+            <h4>Living Wage Crew</h4>
+            <p>Our team is paid year-round, with benefits. Stable people make better work.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========= REVIEWS ========= -->
+<section class="reviews section" id="reviews">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <div class="eyebrow" style="margin-bottom:16px;">Reviews</div>
+        <h2 class="display">From the <em class="italic">neighborhood</em>.</h2>
+      </div>
+      <p class="lede">A few words from homeowners, property managers, and one very particular retired botanist we're lucky to work with. All real reviews, lightly edited for length.</p>
+    </div>
+
+    <div class="reviews-grid">
+      <article class="review">
+        <div class="stars" aria-label="5 out of 5 stars">
+          <svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 0l2.4 5.2L16 6l-4 4 1 5.6L8 13l-5 2.6L4 10 0 6l5.6-.8z"/></svg>
+          <svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 0l2.4 5.2L16 6l-4 4 1 5.6L8 13l-5 2.6L4 10 0 6l5.6-.8z"/></svg>
+          <svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 0l2.4 5.2L16 6l-4 4 1 5.6L8 13l-5 2.6L4 10 0 6l5.6-.8z"/></svg>
+          <svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 0l2.4 5.2L16 6l-4 4 1 5.6L8 13l-5 2.6L4 10 0 6l5.6-.8z"/></svg>
+          <svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 0l2.4 5.2L16 6l-4 4 1 5.6L8 13l-5 2.6L4 10 0 6l5.6-.8z"/></svg>
+        </div>
+        <p class="review-quote">After our hau bush ate the side yard, the Kahale crew came in and brought it back to a garden in two weekends. They even saved the old plumeria we thought was dead. Worth every penny.</p>
+        <div class="reviewer">
+          <div class="avatar">L</div>
+          <div class="who">
+            <strong>Leilani M.</strong>
+            <span>Homeowner · Kaūmana</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="review">
+        <div class="stars" aria-label="5 out of 5 stars">
+          <svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 0l2.4 5.2L16 6l-4 4 1 5.6L8 13l-5 2.6L4 10 0 6l5.6-.8z"/></svg>
+          <svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 0l2.4 5.2L16 6l-4 4 1 5.6L8 13l-5 2.6L4 10 0 6l5.6-.8z"/></svg>
+          <svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 0l2.4 5.2L16 6l-4 4 1 5.6L8 13l-5 2.6L4 10 0 6l5.6-.8z"/></svg>
+          <svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 0l2.4 5.2L16 6l-4 4 1 5.6L8 13l-5 2.6L4 10 0 6l5.6-.8z"/></svg>
+          <svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 0l2.4 5.2L16 6l-4 4 1 5.6L8 13l-5 2.6L4 10 0 6l5.6-.8z"/></svg>
+        </div>
+        <p class="review-quote">We manage 28 long-term rentals between Hilo and Kea‘au. Big Island Greens is the only crew that shows up on the day they said they would, every week, for three years now. Invaluable.</p>
+        <div class="reviewer">
+          <div class="avatar alt-1">D</div>
+          <div class="who">
+            <strong>Dustin W.</strong>
+            <span>Property Mgr · Hilo Bay Rentals</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="review">
+        <div class="stars" aria-label="5 out of 5 stars">
+          <svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 0l2.4 5.2L16 6l-4 4 1 5.6L8 13l-5 2.6L4 10 0 6l5.6-.8z"/></svg>
+          <svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 0l2.4 5.2L16 6l-4 4 1 5.6L8 13l-5 2.6L4 10 0 6l5.6-.8z"/></svg>
+          <svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 0l2.4 5.2L16 6l-4 4 1 5.6L8 13l-5 2.6L4 10 0 6l5.6-.8z"/></svg>
+          <svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 0l2.4 5.2L16 6l-4 4 1 5.6L8 13l-5 2.6L4 10 0 6l5.6-.8z"/></svg>
+          <svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 0l2.4 5.2L16 6l-4 4 1 5.6L8 13l-5 2.6L4 10 0 6l5.6-.8z"/></svg>
+        </div>
+        <p class="review-quote">They installed a drip system on my ‘ōhi‘a and native fern garden that uses rain catchment water. Quietest, most thoughtful installers I've ever worked with — and the plants are thriving.</p>
+        <div class="reviewer">
+          <div class="avatar alt-2">R</div>
+          <div class="who">
+            <strong>Dr. Ruth A.</strong>
+            <span>Homeowner · Volcano Village</span>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ========= CONTACT ========= -->
+<section class="contact section" id="contact">
+  <div class="container">
+    <div class="contact-grid">
+      <div class="contact-info">
+        <div class="eyebrow" style="margin-bottom:20px;">Get in touch</div>
+        <h3 class="display">Let's walk your <em class="italic">property</em>.</h3>
+        <p class="lede">Free on-site quotes within 7 days, anywhere from Honoka‘a to Volcano. Or send a few photos — we can often estimate from those.</p>
+
+        <div class="contact-items">
+          <div class="contact-item">
+            <div class="ci-ico"><svg viewBox="0 0 24 24" fill="none"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <div>
+              <div class="ci-lbl">Call or text</div>
+              <div class="ci-val"><a href="tel:+18089352847">(808) 935-BIGS · 2847</a></div>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="ci-ico"><svg viewBox="0 0 24 24" fill="none"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" stroke="currentColor" stroke-width="2"/><path d="M22 6l-10 7L2 6" stroke="currentColor" stroke-width="2"/></svg></div>
+            <div>
+              <div class="ci-lbl">Email</div>
+              <div class="ci-val"><a href="/cdn-cgi/l/email-protection#51303d3e39301133383638223d303f35362334343f227f323e3c"><span class="__cf_email__" data-cfemail="b4d5d8dbdcd5f4d6ddd3ddc7d8d5dad0d3c6d1d1dac79ad7dbd9">[email&#160;protected]</span></a></div>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="ci-ico"><svg viewBox="0 0 24 24" fill="none"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="10" r="3" stroke="currentColor" stroke-width="2"/></svg></div>
+            <div>
+              <div class="ci-lbl">Yard / Office</div>
+              <div class="ci-val">418 Kīlauea Avenue<br/>Hilo, HI 96720</div>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="ci-ico"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2"/><path d="M12 6v6l4 2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></div>
+            <div>
+              <div class="ci-lbl">Hours</div>
+              <div class="ci-val">Mon–Sat · 6:30am – 5pm HST</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <form class="form" id="quote-form" novalidate>
+        <div class="form-head">
+          <span class="pulse"></span>
+          <span>Free quote · ~7 day response</span>
+        </div>
+        <h4>Tell us about <em>your land</em>.</h4>
+
+        <div class="form-row">
+          <div class="field">
+            <label for="name">Your name</label>
+            <input type="text" id="name" name="name" placeholder="e.g. Leilani Kahanu" required />
+            <span class="err-msg"></span>
+          </div>
+          <div class="field">
+            <label for="phone">Phone</label>
+            <input type="tel" id="phone" name="phone" placeholder="(808) 555-0123" required />
+            <span class="err-msg"></span>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="field">
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" placeholder="you@island.com" required />
+            <span class="err-msg"></span>
+          </div>
+          <div class="field">
+            <label for="service">I'm interested in</label>
+            <select id="service" name="service" required>
+              <option value="">Select a service…</option>
+              <option>Lawn maintenance</option>
+              <option>Garden design</option>
+              <option>Tree trimming</option>
+              <option>Irrigation installation</option>
+              <option>Yard cleanup</option>
+              <option>Multiple / not sure yet</option>
+            </select>
+            <span class="err-msg"></span>
+          </div>
+        </div>
+        <div class="form-row" style="grid-template-columns: 1fr;">
+          <div class="field">
+            <label for="message">A bit about the property</label>
+            <textarea id="message" name="message" placeholder="Lot size, what's growing, what's not, when you'd like work done…"></textarea>
+          </div>
+        </div>
+        <button type="submit" class="form-submit">
+          Request a Free Quote
+          <span class="arrow"><svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M2 5h6m0 0L5.5 2.5M8 5L5.5 7.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        </button>
+
+        <div class="form-success" id="form-success">
+          <div class="check">
+            <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M3 9l4 4 8-8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <h5>Mahalo — we've got it.</h5>
+          <p>A Kahale will reach out within 1–2 business days to schedule a walk-through.</p>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ========= FOOTER ========= -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <a href="#top" class="brand">
+          <div class="brand-mark">B</div>
+          <div class="brand-name">
+            <strong>Big Island Greens</strong>
+            <span>Hilo · Est. 2008</span>
+          </div>
+        </a>
+        <p class="footer-tagline">Tending Big Island land with <em>aloha</em> &amp; care, one yard at a time.</p>
+      </div>
+      <div class="footer-col">
+        <h6>Services</h6>
+        <ul>
+          <li><a href="#services">Lawn maintenance</a></li>
+          <li><a href="#services">Garden design</a></li>
+          <li><a href="#services">Tree trimming</a></li>
+          <li><a href="#services">Irrigation</a></li>
+          <li><a href="#services">Yard cleanup</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h6>Company</h6>
+        <ul>
+          <li><a href="#about">About</a></li>
+          <li><a href="#reviews">Reviews</a></li>
+          <li><a href="#contact">Contact</a></li>
+          <li><a href="#">Careers</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h6>Service area</h6>
+        <ul>
+          <li>Hilo</li>
+          <li>Kea‘au · Puna</li>
+          <li>Hāmākua coast</li>
+          <li>Volcano Village</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div>© 2026 Big Island Greens Landscaping LLC</div>
+      <div class="licensed">
+        <span>HI Lic. C-27a · 38271</span>
+        <span>Bonded &amp; Insured</span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+  // Form validation + success state
+  const form = document.getElementById('quote-form');
+  const successEl = document.getElementById('form-success');
+  const requiredFields = ['name', 'phone', 'email', 'service'];
+
+  function setError(id, msg) {
+    const input = document.getElementById(id);
+    const field = input.closest('.field');
+    field.classList.toggle('error', !!msg);
+    field.querySelector('.err-msg').textContent = msg;
+  }
+
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    let ok = true;
+    const data = {};
+    requiredFields.forEach(id => {
+      const val = document.getElementById(id).value.trim();
+      data[id] = val;
+      if (!val) { setError(id, '· required'); ok = false; }
+      else setError(id, '');
+    });
+    if (ok && data.email && !/^\S+@\S+\.\S+$/.test(data.email)) {
+      setError('email', '· check email format');
+      ok = false;
+    }
+    if (ok && data.phone && data.phone.replace(/\D/g, '').length < 7) {
+      setError('phone', '· check phone');
+      ok = false;
+    }
+    if (!ok) return;
+
+    // Hide form fields, show success
+    form.querySelectorAll('.form-row, .form-submit, h4').forEach(el => el.style.display = 'none');
+    successEl.classList.add('show');
+  });
+
+  // Clear error on input
+  requiredFields.forEach(id => {
+    const el = document.getElementById(id);
+    el.addEventListener('input', () => setError(id, ''));
+    el.addEventListener('change', () => setError(id, ''));
+  });
+
+  // Reveal on scroll
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('in'); });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.section-head, .hero-meta, .review, .value, .service').forEach(el => {
+    el.classList.add('reveal');
+    observer.observe(el);
+  });
+</script>
+
+</body>
+</html>
